@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign in — CVNova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='22' width='100' height='100' fill='url(%23g)'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-family='Inter' font-size='46' font-weight='800' fill='white'%3ECV%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<section class="auth-wrap">
+    <aside class="auth-side">
+        <a href="/index.html" class="brand" style="color: white;">
+            <span class="brand-mark" style="background:rgba(255,255,255,0.2);">CV</span>
+            <span style="font-weight: 800; font-size: 1.2rem;">CVNova</span>
+        </a>
+        <div>
+            <h2>Welcome back to CVNova</h2>
+            <p>Pick up where you left off — your resume is right where you saved it.</p>
+            <div class="points">
+                <div class="pt">
+                    <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div>8 AI assistants always ready to help</div>
+                </div>
+                <div class="pt">
+                    <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div>Auto-saved resumes — never lose work</div>
+                </div>
+                <div class="pt">
+                    <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div>Bilingual — Bangla &amp; English first-class</div>
+                </div>
+            </div>
+        </div>
+        <div class="testi">
+            <p>“CVNova's editor feels like a real product, not another clunky template tool.”</p>
+            <div class="nm">— Nadia F. <span class="demo-tag" style="background: rgba(255,255,255,0.2); color: white;">Demo</span></div>
+        </div>
+    </aside>
+    <main class="auth-main">
+        <div class="auth-card">
+            <div>
+                <h1>Sign in</h1>
+                <p class="muted">Welcome back. Enter your details to continue.</p>
+            </div>
+            
+            <!-- ফর্মে id="loginForm" যোগ করা হয়েছে -->
+            <form id="loginForm">
+                <div class="field">
+                    <label for="l-email">Email</label>
+                    <input type="email" id="l-email" placeholder="you@email.com" required>
+                </div>
+                <div class="field">
+                    <label for="l-pass">Password</label>
+                    <input type="password" id="l-pass" placeholder="••••••••" required>
+                </div>
+                <div class="row-between">
+                    <label class="checkbox"><input type="checkbox" checked> Remember me</label>
+                    <a href="#" style="color: var(--primary-700); font-weight: 600;">Forgot password?</a>
+                </div>
+                
+                <!-- বাটনে id="loginBtn" যোগ করা হয়েছে এবং onclick সরানো হয়েছে -->
+                <button type="submit" id="loginBtn" class="btn btn-primary btn-block btn-lg">Sign in</button>
+                
+                <div class="divider">or continue with</div>
+                <div class="alt-providers">
+                    <button type="button" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                        Google
+                    </button>
+                    <button type="button" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.4 2.07-1.2 2.81-.8.74-1.79 1.18-2.95 1.32-.04-1.18.42-2.21 1.34-3.07.84-.83 1.85-1.27 3.01-1.36 0 .06.01.13.01.2v.1zM21.5 17.5c-.45 1.05-.78 1.74-1.55 2.71-.74.93-1.36 1.55-1.85 1.86-.74.46-1.54.7-2.39.71-.6 0-1.32-.18-2.18-.55-.85-.37-1.64-.55-2.37-.55-.76 0-1.58.18-2.45.55-.88.37-1.52.56-1.94.58-.79.04-1.61-.22-2.46-.79-.55-.36-1.21-.99-1.97-1.91-.81-.99-1.48-2.13-2-3.43C.86 15.42.5 14.13.5 12.85c0-1.56.34-2.91 1.01-4.05.53-.91 1.24-1.63 2.13-2.16.89-.54 1.85-.81 2.88-.82.66 0 1.52.2 2.6.6 1.07.4 1.76.6 2.05.6.22 0 1-.23 2.32-.7 1.24-.43 2.29-.61 3.15-.53 2.32.19 4.07 1.11 5.22 2.77-2.07 1.26-3.1 3.02-3.07 5.28.02 1.76.66 3.22 1.9 4.37.56.54 1.19.95 1.88 1.24-.15.42-.31.83-.48 1.21z"/></svg>
+                        Apple
+                    </button>
+                    <button type="button" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                        SSO
+                    </button>
+                </div>
+                <p class="muted text-center" style="font-size: 0.9rem;">Don't have an account? <a href="/register.html" style="color: var(--primary-700); font-weight: 600;">Create one free</a></p>
+            </form>
+        </div>
+    </main>
+</section>
+
+<script src="/js/main.js"></script>
+<script>CVNova.init('/login.html');</script>
+
+<!-- Supabase লগইন লজিক -->
+<script type="module">
+    import { signInUser } from '/js/auth.js';
+
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); // পেজ রিলোড হওয়া বন্ধ করে
+
+        const email = document.getElementById('l-email').value;
+        const password = document.getElementById('l-pass').value;
+
+        // লোডিং স্টেট দেখানো
+        loginBtn.innerText = 'Signing in...';
+        loginBtn.disabled = true;
+
+        // সুপাবেজে লগইন রিকোয়েস্ট পাঠানো
+        const { data, error } = await signInUser(email, password);
+
+        if (error) {
+            // লগইন ফেইল করলে
+            alert('লগইন ব্যর্থ হয়েছে: ' + error.message);
+            loginBtn.innerText = 'Sign in';
+            loginBtn.disabled = false;
+        } else {
+            // লগইন সাকসেসফুল হলে ড্যাশবোর্ডে রিডাইরেক্ট
+            window.location.href = '/dashboard.html';
+        }
+    });
+</script>
+</body>
+</html>

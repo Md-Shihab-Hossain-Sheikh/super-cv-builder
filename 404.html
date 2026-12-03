@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Page not found — CVNova</title>
@@ -34,29 +33,39 @@
         <h1 style="font-size: 2rem; margin-bottom: 12px;">Page not found</h1>
         <p style="max-width: 480px; margin: 0 auto 24px;">The link you followed may be broken, or the page may have moved. Don't worry — your next opportunity is just a click away.</p>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <a href="/index.html" class="btn btn-primary btn-lg">← Back home</a>
-            <a href="/templates.html" class="btn btn-secondary btn-lg">Browse templates</a>
+            <!-- ডুপ্লিকেট লিংক সরিয়ে শুধু রিলেটিভ পাথ রাখা হলো -->
+            <a href="index.html" class="btn btn-primary btn-lg">← Back home</a>
+            <a href="templates.html" class="btn btn-secondary btn-lg">Browse templates</a>
         </div>
     </div>
 </section>
 
-<script src="/js/main.js"></script>
-<script>CVNova.init('/404.html');</script>
+<script src="js/main.js"></script>
+<!-- পরিবর্তন: CVNova.init('/404.html') থেকে / সরানো হয়েছে -->
+<script>CVNova.init('404.html');</script>
 
 <!-- নতুন যুক্ত করা স্ক্রিপ্ট: লগইন স্ট্যাটাস চেক -->
 <script type="module">
-    import { getCurrentUser } from '/js/auth.js';
+    // পরিবর্তন: import পাথে ./ যোগ করা হয়েছে
+    import { getCurrentUser } from './js/auth.js';
+    
     document.addEventListener('DOMContentLoaded', () => {
         setTimeout(async () => {
             const user = await getCurrentUser();
             if (user) {
                 document.querySelectorAll('a').forEach(link => {
-                    if (link.getAttribute('href') === '/login.html') {
-                        link.href = '/dashboard.html';
+                    const href = link.getAttribute('href');
+                    
+                    // পরিবর্তন: লিডিং স্ল্যাশ (/) ছাড়া চেক করা হচ্ছে
+                    if (href === 'login.html' || href === '/login.html') {
+                        link.href = 'dashboard.html'; // পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে
                         if (link.textContent.trim() === 'Sign in') link.textContent = 'Dashboard';
                     }
-                    if (link.getAttribute('href') === '/register.html' && link.textContent.trim() === 'Get Started') {
-                        link.href = '/dashboard.html'; link.textContent = 'My Dashboard';
+                    if (href === 'register.html' || href === '/register.html') {
+                        if (link.textContent.trim() === 'Get Started' || link.textContent.trim() === 'Start building free') {
+                            link.href = 'dashboard.html'; // পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে
+                            link.textContent = 'My Dashboard';
+                        }
                     }
                 });
             }

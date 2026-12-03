@@ -31,7 +31,8 @@
 
 <section class="page-header">
     <div class="container">
-        <nav class="breadcrumb"><a href="/index.html">Home</a> <span>›</span> <span>Pricing</span></nav>
+        <!-- পরিবর্তন: href থেকে / সরানো হয়েছে -->
+        <nav class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Pricing</span></nav>
         <span class="eyebrow">Pricing</span>
         <h1 class="mt-4">Simple, transparent <span class="gradient-text">pricing</span></h1>
         <p>No hidden fees. No credit card surprises. Pick the plan that matches your job-search intensity.</p>
@@ -54,7 +55,8 @@
                     <li>Bangla + English support</li>
                     <li>Community support</li>
                 </ul>
-                <a href="/register.html" class="btn btn-secondary btn-block">Get started</a>
+                <!-- পরিবর্তন: href থেকে / সরানো হয়েছে -->
+                <a href="register.html" class="btn btn-secondary btn-block">Get started</a>
             </div>
             <div class="price featured" data-animate>
                 <div class="pn">Pro Monthly</div>
@@ -69,7 +71,8 @@
                     <li>Pronoun, tone, and length controls</li>
                     <li>Priority email support</li>
                 </ul>
-                <a href="/register.html" class="btn btn-primary btn-block">Start Pro trial</a>
+                <!-- পরিবর্তন: href থেকে / সরানো হয়েছে -->
+                <a href="register.html" class="btn btn-primary btn-block">Start Pro trial</a>
             </div>
             <div class="price" data-animate>
                 <div class="pn">Lifetime</div>
@@ -83,7 +86,8 @@
                     <li>Direct founder support</li>
                     <li>No recurring charges</li>
                 </ul>
-                <a href="/register.html" class="btn btn-secondary btn-block">Get lifetime</a>
+                <!-- পরিবর্তন: href থেকে / সরানো হয়েছে -->
+                <a href="register.html" class="btn btn-secondary btn-block">Get lifetime</a>
             </div>
         </div>
     </div>
@@ -157,29 +161,39 @@
         <div class="cta-band">
             <h2>Start free. Upgrade only if you want.</h2>
             <p>Build your first resume in less than 15 minutes. No credit card required.</p>
-            <a href="/register.html" class="btn btn-primary btn-lg">Create free account →</a>
+            <!-- পরিবর্তন: href থেকে / সরানো হয়েছে -->
+            <a href="register.html" class="btn btn-primary btn-lg">Create free account →</a>
         </div>
     </div>
 </section>
 
-<script src="/js/main.js"></script>
-<script src="/js/polish.js"></script>
-<script>CVNova.init('/pricing.html');</script>
+<script src="js/main.js"></script>
+<script src="js/polish.js"></script>
+<!-- পরিবর্তন: CVNova.init('/pricing.html') থেকে / সরানো হয়েছে -->
+<script>CVNova.init('pricing.html');</script>
 
 <!-- নতুন যুক্ত করা স্ক্রিপ্ট: লগইন স্ট্যাটাস চেক -->
 <script type="module">
-    import { getCurrentUser } from '/js/auth.js';
+    // পরিবর্তন: import পাথে ./ যোগ করা হয়েছে
+    import { getCurrentUser } from './js/auth.js';
+    
     document.addEventListener('DOMContentLoaded', () => {
         setTimeout(async () => {
             const user = await getCurrentUser();
             if (user) {
                 document.querySelectorAll('a').forEach(link => {
-                    if (link.getAttribute('href') === '/login.html') {
-                        link.href = '/dashboard.html';
+                    const href = link.getAttribute('href');
+                    
+                    // পরিবর্তন: লিডিং স্ল্যাশ (/) ছাড়া চেক করা হচ্ছে
+                    if (href === 'login.html' || href === '/login.html') {
+                        link.href = 'dashboard.html'; // পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে
                         if (link.textContent.trim() === 'Sign in') link.textContent = 'Dashboard';
                     }
-                    if (link.getAttribute('href') === '/register.html' && link.textContent.trim() === 'Get Started') {
-                        link.href = '/dashboard.html'; link.textContent = 'My Dashboard';
+                    if (href === 'register.html' || href === '/register.html') {
+                        if (link.textContent.trim() === 'Get Started' || link.textContent.trim() === 'Start building free') {
+                            link.href = 'dashboard.html'; // পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে
+                            link.textContent = 'My Dashboard';
+                        }
                     }
                 });
             }

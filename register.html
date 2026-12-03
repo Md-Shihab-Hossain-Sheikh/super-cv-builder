@@ -30,7 +30,8 @@
 
 <section class="auth-wrap">
     <aside class="auth-side">
-        <a href="/index.html" class="brand" style="color: white;">
+        <!-- পরিবর্তন: href থেকে / সরানো হয়েছে -->
+        <a href="index.html" class="brand" style="color: white;">
             <span class="brand-mark" style="background:rgba(255,255,255,0.2);">CV</span>
             <span style="font-weight: 800; font-size: 1.2rem;">CVNova</span>
         </a>
@@ -64,7 +65,6 @@
                 <p class="muted">Get started — it takes 30 seconds.</p>
             </div>
             
-            <!-- ফর্মে id="registerForm" যোগ করা হয়েছে -->
             <form id="registerForm">
                 <div class="field">
                     <label for="r-name">Full name</label>
@@ -81,10 +81,10 @@
                 </div>
                 <label class="checkbox">
                     <input type="checkbox" required>
-                    <span>I agree to the <a href="#" style="color: var(--primary-700); font-weight: 600;">Terms of Service</a> &amp; <a href="/privacy.html" style="color: var(--primary-700); font-weight: 600;">Privacy Policy</a></span>
+                    <!-- পরিবর্তন: Privacy Policy লিংক থেকে / সরানো হয়েছে -->
+                    <span>I agree to the <a href="#" style="color: var(--primary-700); font-weight: 600;">Terms of Service</a> &amp; <a href="privacy.html" style="color: var(--primary-700); font-weight: 600;">Privacy Policy</a></span>
                 </label>
                 
-                <!-- বাটনে id="registerBtn" যোগ করা হয়েছে এবং onclick সরানো হয়েছে -->
                 <button type="submit" id="registerBtn" class="btn btn-primary btn-block btn-lg">Create free account</button>
                 
                 <div class="divider">or sign up with</div>
@@ -98,18 +98,21 @@
                         Apple
                     </button>
                 </div>
-                <p class="muted text-center" style="font-size: 0.9rem;">Already a member? <a href="/login.html" style="color: var(--primary-700); font-weight: 600;">Sign in</a></p>
+                <!-- পরিবর্তন: Sign in লিংক থেকে / সরানো হয়েছে -->
+                <p class="muted text-center" style="font-size: 0.9rem;">Already a member? <a href="login.html" style="color: var(--primary-700); font-weight: 600;">Sign in</a></p>
             </form>
         </div>
     </main>
 </section>
 
-<script src="/js/main.js"></script>
-<script>CVNova.init('/register.html');</script>
+<script src="js/main.js"></script>
+<!-- পরিবর্তন: CVNova.init('/register.html') থেকে / সরানো হয়েছে -->
+<script>CVNova.init('register.html');</script>
 
 <!-- Supabase রেজিস্ট্রেশন লজিক -->
 <script type="module">
-    import { signUpUser } from '/js/auth.js';
+    // পরিবর্তন: import পাথে ./ যোগ করা হয়েছে
+    import { signUpUser } from './js/auth.js';
 
     const registerForm = document.getElementById('registerForm');
     const registerBtn = document.getElementById('registerBtn');
@@ -136,7 +139,8 @@
         } else {
             // সাকসেসফুল হলে
             alert('সফলভাবে অ্যাকাউন্ট তৈরি হয়েছে! আপনার ইমেইলে একটি ভেরিফিকেশন লিংক পাঠানো হয়েছে (যদি অন থাকে)। এখন লগইন করুন।');
-            window.location.href = '/login.html';
+            // পরিবর্তন: রিডাইরেক্ট পাথ থেকে / সরানো হয়েছে
+            window.location.href = 'login.html';
         }
     });
 </script>

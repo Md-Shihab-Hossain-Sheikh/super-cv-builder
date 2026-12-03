@@ -31,10 +31,10 @@
 
 <section class="page-header">
     <div class="container">
-        <nav class="breadcrumb"><a href="/index.html">Home</a> <span>›</span> <span>FAQ</span></nav>
+        <nav class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>FAQ</span></nav>
         <span class="eyebrow">Help center</span>
         <h1 class="mt-4">Frequently asked <span class="gradient-text">questions</span></h1>
-        <p>Quick answers to the most common questions. Can't find what you're looking for? <a href="/contact.html" style="color: var(--primary-700); font-weight: 600;">Contact us</a>.</p>
+        <p>Quick answers to the most common questions. Can't find what you're looking for? <a href="contact.html" style="color: var(--primary-700); font-weight: 600;">Contact us</a>.</p>
     </div>
 </section>
 
@@ -59,7 +59,7 @@
             </details>
             <details class="faq-item">
                 <summary class="faq-q">Is CVNova free?</summary>
-                <div class="faq-a">Yes — there's a generous forever-free plan that includes 30+ premium templates, the full editor, and limited AI use. Pro and Lifetime tiers unlock the rest. See <a href="/pricing.html" style="color:var(--primary-700); font-weight:600">pricing</a> for details.</div>
+                <div class="faq-a">Yes — there's a generous forever-free plan that includes 30+ premium templates, the full editor, and limited AI use. Pro and Lifetime tiers unlock the rest. See <a href="pricing.html" style="color:var(--primary-700); font-weight:600">pricing</a> for details.</div>
             </details>
             <details class="faq-item">
                 <summary class="faq-q">Which languages does CVNova support?</summary>
@@ -159,29 +159,38 @@
         <div class="cta-band">
             <h2>Still have questions?</h2>
             <p>Our team replies to every message — usually within a day.</p>
-            <a href="/contact.html" class="btn btn-primary btn-lg">Contact us →</a>
+            <a href="contact.html" class="btn btn-primary btn-lg">Contact us →</a>
         </div>
     </div>
 </section>
 
-<script src="/js/main.js"></script>
-<script src="/js/polish.js"></script>
-<script>CVNova.init('/faq.html');</script>
+<script src="js/main.js"></script>
+<script src="js/polish.js"></script>
+<!-- পরিবর্তন: CVNova.init('/faq.html') থেকে / সরানো হয়েছে -->
+<script>CVNova.init('faq.html');</script>
 
 <!-- নতুন যুক্ত করা স্ক্রিপ্ট: লগইন স্ট্যাটাস চেক -->
 <script type="module">
-    import { getCurrentUser } from '/js/auth.js';
+    // পরিবর্তন: import পাথে ./ যোগ করা হয়েছে
+    import { getCurrentUser } from './js/auth.js';
+    
     document.addEventListener('DOMContentLoaded', () => {
         setTimeout(async () => {
             const user = await getCurrentUser();
             if (user) {
                 document.querySelectorAll('a').forEach(link => {
-                    if (link.getAttribute('href') === '/login.html') {
-                        link.href = '/dashboard.html';
+                    const href = link.getAttribute('href');
+                    
+                    // পরিবর্তন: লিডিং স্ল্যাশ (/) ছাড়া চেক করা হচ্ছে
+                    if (href === 'login.html' || href === '/login.html') {
+                        link.href = 'dashboard.html'; // পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে
                         if (link.textContent.trim() === 'Sign in') link.textContent = 'Dashboard';
                     }
-                    if (link.getAttribute('href') === '/register.html' && link.textContent.trim() === 'Get Started') {
-                        link.href = '/dashboard.html'; link.textContent = 'My Dashboard';
+                    if (href === 'register.html' || href === '/register.html') {
+                        if (link.textContent.trim() === 'Get Started' || link.textContent.trim() === 'Start building free') {
+                            link.href = 'dashboard.html'; // পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে
+                            link.textContent = 'My Dashboard';
+                        }
                     }
                 });
             }

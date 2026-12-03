@@ -25,8 +25,8 @@ export async function signOutUser() {
         // যেকোনো অবস্থায় ব্রাউজার ক্যাশ এবং সেশন ক্লিয়ার করবে
         localStorage.clear();
         sessionStorage.clear();
-        // হোম পেজে রিডাইরেক্ট করবে
-        window.location.href = '/index.html';
+        // হোম পেজে রিডাইরেক্ট করবে (লিডিং স্ল্যাশ বাদ দেওয়া হয়েছে)
+        window.location.href = 'index.html'; 
     }
 }
 
@@ -34,7 +34,8 @@ export async function signOutUser() {
 export async function checkSession() {
     const { data: { session }, error } = await supabase.auth.getSession();
     if (!session || error) {
-        window.location.href = '/login.html'; // লগইন না থাকলে লগইনে পাঠাবে
+        // লগইন না থাকলে লগইনে পাঠাবে (লিডিং স্ল্যাশ বাদ দেওয়া হয়েছে)
+        window.location.href = 'login.html'; 
         return null;
     }
     return session;

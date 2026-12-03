@@ -31,7 +31,7 @@
 
 <section class="page-header">
     <div class="container">
-        <nav class="breadcrumb"><a href="/index.html">Home</a> <span>›</span> <span>Contact</span></nav>
+        <nav class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Contact</span></nav>
         <span class="eyebrow">Get in touch</span>
         <h1 class="mt-4">We'd love to hear from you</h1>
         <p>Questions, feedback, partnerships, or even just a hello — we read every message and reply within 24 hours.</p>
@@ -108,24 +108,33 @@
     </div>
 </section>
 
-<script src="/js/main.js"></script>
-<script src="/js/polish.js"></script>
-<script>CVNova.init('/contact.html');</script>
+<script src="js/main.js"></script>
+<script src="js/polish.js"></script>
+<!-- পরিবর্তন: CVNova.init('/contact.html') থেকে / সরানো হয়েছে -->
+<script>CVNova.init('contact.html');</script>
 
 <!-- নতুন যুক্ত করা স্ক্রিপ্ট: লগইন স্ট্যাটাস চেক -->
 <script type="module">
-    import { getCurrentUser } from '/js/auth.js';
+    // পরিবর্তন: import পাথে ./ যোগ করা হয়েছে
+    import { getCurrentUser } from './js/auth.js';
+    
     document.addEventListener('DOMContentLoaded', () => {
         setTimeout(async () => {
             const user = await getCurrentUser();
             if (user) {
                 document.querySelectorAll('a').forEach(link => {
-                    if (link.getAttribute('href') === '/login.html') {
-                        link.href = '/dashboard.html';
+                    const href = link.getAttribute('href');
+                    
+                    // পরিবর্তন: লিডিং স্ল্যাশ (/) ছাড়া চেক করা হচ্ছে
+                    if (href === 'login.html' || href === '/login.html') {
+                        link.href = 'dashboard.html'; // পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে
                         if (link.textContent.trim() === 'Sign in') link.textContent = 'Dashboard';
                     }
-                    if (link.getAttribute('href') === '/register.html' && link.textContent.trim() === 'Get Started') {
-                        link.href = '/dashboard.html'; link.textContent = 'My Dashboard';
+                    if (href === 'register.html' || href === '/register.html') {
+                        if (link.textContent.trim() === 'Get Started' || link.textContent.trim() === 'Start building free') {
+                            link.href = 'dashboard.html'; // পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে
+                            link.textContent = 'My Dashboard';
+                        }
                     }
                 });
             }

@@ -30,7 +30,7 @@
 
 <section class="auth-wrap">
     <aside class="auth-side">
-        <a href="/index.html" class="brand" style="color: white;">
+        <a href="index.html" class="brand" style="color: white;">
             <span class="brand-mark" style="background:rgba(255,255,255,0.2);">CV</span>
             <span style="font-weight: 800; font-size: 1.2rem;">CVNova</span>
         </a>
@@ -64,7 +64,6 @@
                 <p class="muted">Welcome back. Enter your details to continue.</p>
             </div>
             
-            <!-- ফর্মে id="loginForm" যোগ করা হয়েছে -->
             <form id="loginForm">
                 <div class="field">
                     <label for="l-email">Email</label>
@@ -79,7 +78,6 @@
                     <a href="#" style="color: var(--primary-700); font-weight: 600;">Forgot password?</a>
                 </div>
                 
-                <!-- বাটনে id="loginBtn" যোগ করা হয়েছে এবং onclick সরানো হয়েছে -->
                 <button type="submit" id="loginBtn" class="btn btn-primary btn-block btn-lg">Sign in</button>
                 
                 <div class="divider">or continue with</div>
@@ -97,18 +95,20 @@
                         SSO
                     </button>
                 </div>
-                <p class="muted text-center" style="font-size: 0.9rem;">Don't have an account? <a href="/register.html" style="color: var(--primary-700); font-weight: 600;">Create one free</a></p>
+                <p class="muted text-center" style="font-size: 0.9rem;">Don't have an account? <a href="register.html" style="color: var(--primary-700); font-weight: 600;">Create one free</a></p>
             </form>
         </div>
     </main>
 </section>
 
-<script src="/js/main.js"></script>
-<script>CVNova.init('/login.html');</script>
+<script src="js/main.js"></script>
+<!-- পরিবর্তন: CVNova.init('/login.html') থেকে / সরানো হয়েছে -->
+<script>CVNova.init('login.html');</script>
 
 <!-- Supabase লগইন লজিক -->
 <script type="module">
-    import { signInUser } from '/js/auth.js';
+    // পরিবর্তন: import পাথে ./ যোগ করা হয়েছে
+    import { signInUser } from './js/auth.js';
 
     const loginForm = document.getElementById('loginForm');
     const loginBtn = document.getElementById('loginBtn');
@@ -132,8 +132,8 @@
             loginBtn.innerText = 'Sign in';
             loginBtn.disabled = false;
         } else {
-            // লগইন সাকসেসফুল হলে ড্যাশবোর্ডে রিডাইরেক্ট
-            window.location.href = '/dashboard.html';
+            // লগইন সাকসেসফুল হলে ড্যাশবোর্ডে রিডাইরেক্ট (পরিবর্তন: /dashboard.html থেকে / সরানো হয়েছে)
+            window.location.href = 'dashboard.html';
         }
     });
 </script>

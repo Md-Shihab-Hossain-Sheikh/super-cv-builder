@@ -15,20 +15,24 @@
     }
 
     // -------- Inject shared navbar & footer --------
+    // 🚀 ফিক্স: এখান থেকে সব স্ল্যাশ (/) রিমুভ করা হয়েছে
     const NAV_LINKS = [
-        { href: '/index.html', label: 'Home' },
-        { href: '/features.html', label: 'Features' },
-        { href: '/templates.html', label: 'Templates' },
-        { href: '/pricing.html', label: 'Pricing' },
-        { href: '/about.html', label: 'About' },
-        { href: '/contact.html', label: 'Contact' }
+        { href: 'index.html', label: 'Home' },
+        { href: 'features.html', label: 'Features' },
+        { href: 'templates.html', label: 'Templates' },
+        { href: 'pricing.html', label: 'Pricing' },
+        { href: 'about.html', label: 'About' },
+        { href: 'contact.html', label: 'Contact' }
     ];
 
     function buildNav(activePath) {
         const nav = document.createElement('header');
         nav.className = 'nav';
+        
+        // 🚀 ফিক্স: active ক্লাস চেক করার লজিক আপডেট করা হয়েছে
         const links = NAV_LINKS.map(l => {
-            const active = activePath === l.href || (l.href === '/index.html' && (activePath === '/' || activePath === ''));
+            const isHome = l.href === 'index.html';
+            const active = activePath === l.href || (isHome && (activePath === '/' || activePath === '' || activePath === 'index.html'));
             return `<li><a href="${l.href}" class="${active ? 'active' : ''}">${l.label}</a></li>`;
         }).join('');
 
@@ -273,7 +277,12 @@
     // -------- Public init --------
     window.CVNova = {
         init(activePath) {
-            buildNav(activePath || window.location.pathname);
+            // 🚀 ফিক্স: লোকালহোস্ট এবং গিটহাবের জন্য পাথ ক্লিন করা
+            let cleanPath = activePath || window.location.pathname;
+            cleanPath = cleanPath.replace(/^\/|\/$/g, ''); // শুরু এবং শেষের স্ল্যাশ রিমুভ করে
+            if (cleanPath === '' || cleanPath === 'super-cv-builder') cleanPath = 'index.html';
+
+            buildNav(cleanPath);
             buildFooter();
             bindThemeToggle();
             bindDrawer();

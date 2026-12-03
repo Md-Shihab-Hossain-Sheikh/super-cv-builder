@@ -30,22 +30,6 @@
     
     .loading { font-size: 1.5rem; text-align: center; margin-top: 50px; font-weight: bold; color: var(--primary); }
 </style>
-<script>
-    (function() {
-        const host = window.location.host;
-        let basePath = '/'; // লোকালহোস্টের জন্য ডিফল্ট
-
-        // GitHub Pages হলে (host-এ .github.io থাকলে) রিপো নাম বের করুন
-        if (host.includes('.github.io')) {
-            const pathSegments = window.location.pathname.split('/').filter(segment => segment);
-            if (pathSegments.length > 0) {
-                basePath = `/${pathSegments[0]}/`; // যেমন: /super-cv-builder/
-            }
-        }
-
-        document.write(`<base href="${basePath}">`);
-    })();
-</script>
 </head>
 <body>
 
@@ -85,7 +69,6 @@
 
     <!-- সুপাবেজ লজিক -->
     <script type="module">
-        // পরিবর্তন ১: import পাথে ./ যোগ করা হয়েছে
         import { checkSession, signOutUser } from './js/auth.js';
 
         // ১. সেশন চেক
@@ -103,18 +86,15 @@
             }
         }).catch(err => {
             console.error("Session Error:", err);
-            // পরিবর্তন ২: রিডাইরেক্ট পাথ থেকে / সরানো হয়েছে
             window.location.href = 'login.html';
         });
 
         // ২. লগআউট লজিক
         document.getElementById('logoutBtn').addEventListener('click', () => {
-            // লোডিং মেসেজ দেখাও
             document.getElementById('loadingMsg').style.display = 'block';
             document.getElementById('loadingMsg').innerText = 'Logging out...';
             document.getElementById('mainContent').style.display = 'none';
             
-            // auth.js থেকে লগআউট ফাংশন কল করো
             signOutUser(); 
         });
     </script>

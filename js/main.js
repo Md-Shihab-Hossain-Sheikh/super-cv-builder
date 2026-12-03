@@ -34,21 +34,21 @@
 
         nav.innerHTML = `
             <div class="container nav-inner">
-                <a href="/index.html" class="brand">
+                <a href="index.html" class="brand">
                     <span class="brand-mark">CV</span>
                     <span>CVNova</span>
                 </a>
                 <ul class="nav-links">${links}
-                    <li><a href="/faq.html">FAQ</a></li>
-                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="blog.html">Blog</a></li>
                 </ul>
                 <div class="nav-actions">
                     <button class="theme-toggle" aria-label="Toggle theme" id="themeToggle">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic-moon" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                     </button>
-                    <a href="/login.html" class="btn btn-ghost">Sign in</a>
-                    <a href="/register.html" class="btn btn-primary">Get Started</a>
+                    <a href="login.html" class="btn btn-ghost">Sign in</a>
+                    <a href="register.html" class="btn btn-primary">Get Started</a>
                     <button class="nav-toggle" id="navToggle" aria-label="Open menu">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                     </button>
@@ -70,12 +70,12 @@
                 </button>
                 <ul class="drawer-links">
                     ${NAV_LINKS.map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}
-                    <li><a href="/faq.html">FAQ</a></li>
-                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="blog.html">Blog</a></li>
                 </ul>
                 <div class="drawer-actions">
-                    <a href="/login.html" class="btn btn-secondary btn-block">Sign in</a>
-                    <a href="/register.html" class="btn btn-primary btn-block">Get Started Free</a>
+                    <a href="login.html" class="btn btn-secondary btn-block">Sign in</a>
+                    <a href="register.html" class="btn btn-primary btn-block">Get Started Free</a>
                 </div>
             </div>
         `;
@@ -104,18 +104,18 @@
                     <div class="footer-col">
                         <h4>Product</h4>
                         <ul>
-                            <li><a href="/features.html">Features</a></li>
-                            <li><a href="/templates.html">Templates</a></li>
-                            <li><a href="/pricing.html">Pricing</a></li>
-                            <li><a href="/blog.html">Blog</a></li>
-                            <li><a href="/faq.html">FAQ</a></li>
+                            <li><a href="features.html">Features</a></li>
+                            <li><a href="templates.html">Templates</a></li>
+                            <li><a href="pricing.html">Pricing</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
                         </ul>
                     </div>
                     <div class="footer-col">
                         <h4>Company</h4>
                         <ul>
-                            <li><a href="/about.html">About</a></li>
-                            <li><a href="/contact.html">Contact</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
                             <li><a href="#">Careers</a></li>
                             <li><a href="#">Press</a></li>
                             <li><a href="#">Partners</a></li>
@@ -124,7 +124,7 @@
                     <div class="footer-col">
                         <h4>Resources</h4>
                         <ul>
-                            <li><a href="/blog.html">Resume Guide</a></li>
+                            <li><a href="blog.html">Resume Guide</a></li>
                             <li><a href="#">ATS Tips</a></li>
                             <li><a href="#">Career Blog</a></li>
                             <li><a href="#">Help Center</a></li>
@@ -134,11 +134,11 @@
                     <div class="footer-col">
                         <h4>Legal</h4>
                         <ul>
-                            <li><a href="/privacy.html">Privacy Policy</a></li>
-                            <li><a href="#">Terms of Service</a></li>
-                            <li><a href="#">Cookie Policy</a></li>
-                            <li><a href="#">Security</a></li>
-                            <li><a href="#">GDPR</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="terms.html">Terms of Service</a></li>
+                            <li><a href="cookies.html">Cookie Policy</a></li>
+                            <li><a href="security.html">Security</a></li>
+                            <li><a href="gdpr.html">GDPR</a></li>
                         </ul>
                     </div>
                 </div>

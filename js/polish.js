@@ -91,8 +91,8 @@
                                 <span class="chip" style="background: var(--bg-muted); color: var(--text-muted); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem;">ATS-tested</span>
                             </div>
                             <div style="display: flex; gap: 10px;">
-                                <a href="/register.html" class="btn btn-primary btn-lg">Use this template</a>
-                                <a href="/templates.html" class="btn btn-secondary btn-lg">Browse more</a>
+                                <a href="register.html" class="btn btn-primary btn-lg">Use this template</a>
+                                <a href="templates.html" class="btn btn-secondary btn-lg">Browse more</a>
                             </div>
                         </div>
                     </div>
@@ -195,7 +195,7 @@
                 <div style="font-size: 24px;">🍪</div>
                 <div style="flex: 1;">
                     <strong style="font-weight: 700;">A tiny note about cookies.</strong>
-                    <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 2px;">We use a few essential cookies to make CVNova work. We don't sell anything. Read our <a href="/privacy.html" style="color: var(--primary-700); font-weight: 600;">privacy policy</a>.</div>
+                    <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 2px;">We use a few essential cookies to make CVNova work. We don't sell anything. Read our <a href="privacy.html" style="color: var(--primary-700); font-weight: 600;">privacy policy</a>.</div>
                 </div>
                 <div style="display: flex; gap: 8px;">
                     <button class="btn btn-ghost" data-action="decline" style="border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 0.88rem;">Decline</button>
@@ -225,8 +225,8 @@
                     <strong>Ready to build your first CV?</strong> <span style="color: var(--text-muted); font-size: 0.92rem;">Free forever. No credit card.</span>
                 </div>
                 <div style="display:flex; gap: 8px;">
-                    <a href="/templates.html" class="btn btn-ghost" style="border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 0.88rem;">See templates</a>
-                    <a href="/register.html" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.88rem;">Start free →</a>
+                    <a href="templates.html" class="btn btn-ghost" style="border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 0.88rem;">See templates</a>
+                    <a href="register.html" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.88rem;">Start free →</a>
                 </div>
             </div>
         `;

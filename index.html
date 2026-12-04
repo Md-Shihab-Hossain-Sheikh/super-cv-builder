@@ -107,7 +107,7 @@
 </section>
 
 <!-- ============================================
-     FEATURE GRID
+     FEATURE GRID (With Show More)
      ============================================ -->
 <section class="section section-sm" id="features">
     <div class="container">
@@ -117,6 +117,7 @@
             <p class="lead">A complete resume platform built for speed, quality, and the modern job market. Every feature is designed to get you interviews, faster.</p>
         </div>
         <div class="feature-grid">
+            <!-- প্রথম ৩টি কার্ড সবসময় দেখাবে -->
             <article class="feature-card" data-animate>
                 <div class="icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -138,27 +139,36 @@
                 <h3>8 AI Assistants</h3>
                 <p>AI Summary Writer, Experience Improver, Skills Suggester, Cover Letter, Grammar, Translator, ATS Checker, Job Matcher.</p>
             </article>
-            <article class="feature-card" data-animate>
-                <div class="icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                </div>
-                <h3>ATS Optimization</h3>
-                <p>Built-in ATS analyzer compares your CV with the job description and gives a transparent, actionable score.</p>
-            </article>
-            <article class="feature-card" data-animate>
-                <div class="icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                </div>
-                <h3>Print-Ready PDFs</h3>
-                <p>A4 layout with embedded fonts, multi-page support, and perfect rendering in both Bangla &amp; English.</p>
-            </article>
-            <article class="feature-card" data-animate>
-                <div class="icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                </div>
-                <h3>Bangla + English</h3>
-                <p>Full Unicode Bengali font support inside the editor and PDF output. Translate sections with a click.</p>
-            </article>
+
+            <!-- বাকি ৩টি কার্ড "Show More" এ দেখাবে -->
+            <div class="hidden-content" id="hiddenFeatures" style="display: contents;">
+                <article class="feature-card" data-animate>
+                    <div class="icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h3>ATS Optimization</h3>
+                    <p>Built-in ATS analyzer compares your CV with the job description and gives a transparent, actionable score.</p>
+                </article>
+                <article class="feature-card" data-animate>
+                    <div class="icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </div>
+                    <h3>Print-Ready PDFs</h3>
+                    <p>A4 layout with embedded fonts, multi-page support, and perfect rendering in both Bangla &amp; English.</p>
+                </article>
+                <article class="feature-card" data-animate>
+                    <div class="icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3>Bangla + English</h3>
+                    <p>Full Unicode Bengali font support inside the editor and PDF output. Translate sections with a click.</p>
+                </article>
+            </div>
+        </div>
+        
+        <!-- Show More Features বাটন -->
+        <div class="text-center mt-8">
+            <button class="btn btn-secondary toggle-btn" onclick="toggleSection('hiddenFeatures', this)">Show More Features ↓</button>
         </div>
     </div>
 </section>
@@ -202,7 +212,7 @@
 </section>
 
 <!-- ============================================
-     AI SHOWCASE
+     AI SHOWCASE (With Show More)
      ============================================ -->
 <section class="section section-sm">
     <div class="container">
@@ -212,6 +222,7 @@
             <p class="lead">Eight specialized AI tools — never generic. Each one trained on recruiter-approved patterns and best practices.</p>
         </div>
         <div class="ai-showcase">
+            <!-- প্রথম ৪টি টুল সবসময় দেখাবে -->
             <div class="ai-card" data-animate>
                 <div class="top">
                     <div class="icon">
@@ -268,62 +279,71 @@
                     <span class="chip">Role-specific</span><span class="chip">Trending</span>
                 </div>
             </div>
-            <div class="ai-card" data-animate>
-                <div class="top">
-                    <div class="icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 1 1-16.76 0 8.38 8.38 0 0 1 16.76 0z"/><path d="M9 11l3 3 5-5"/></svg>
+
+            <!-- বাকি ৪টি টুল "Show More" এ দেখাবে -->
+            <div class="hidden-content" id="hiddenAI" style="display: contents;">
+                <div class="ai-card" data-animate>
+                    <div class="top">
+                        <div class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 1 1-16.76 0 8.38 8.38 0 0 1 16.76 0z"/><path d="M9 11l3 3 5-5"/></svg>
+                        </div>
+                        <div>
+                            <h3>Cover Letter AI</h3>
+                            <p>Job-specific cover letters that read like a human wrote them.</p>
+                        </div>
                     </div>
-                    <div>
-                        <h3>Cover Letter AI</h3>
-                        <p>Job-specific cover letters that read like a human wrote them.</p>
+                    <div class="meta">
+                        <span class="chip">Tailored</span><span class="chip">Personal</span>
                     </div>
                 </div>
-                <div class="meta">
-                    <span class="chip">Tailored</span><span class="chip">Personal</span>
+                <div class="ai-card" data-animate>
+                    <div class="top">
+                        <div class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><polyline points="3 5 3 12 10 12"/></svg>
+                        </div>
+                        <div>
+                            <h3>Grammar Fixer</h3>
+                            <p>Catches spelling errors, awkward phrasing &amp; punctuation.</p>
+                        </div>
+                    </div>
+                    <div class="meta">
+                        <span class="chip">Pro quality</span><span class="chip">Fast</span>
+                    </div>
+                </div>
+                <div class="ai-card" data-animate>
+                    <div class="top">
+                        <div class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <div>
+                            <h3>ATS Analyzer</h3>
+                            <p>Transparent scoring against any job description.</p>
+                        </div>
+                    </div>
+                    <div class="meta">
+                        <span class="chip">Score 0-100</span><span class="chip">Actionable</span>
+                    </div>
+                </div>
+                <div class="ai-card" data-animate>
+                    <div class="top">
+                        <div class="icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20"/><path d="M12 2a15 15 0 0 0 0 20"/></svg>
+                        </div>
+                        <div>
+                            <h3>Bangla ↔ English</h3>
+                            <p>Translate your entire resume while preserving meaning.</p>
+                        </div>
+                    </div>
+                    <div class="meta">
+                        <span class="chip">Aligned</span><span class="chip">Native feel</span>
+                    </div>
                 </div>
             </div>
-            <div class="ai-card" data-animate>
-                <div class="top">
-                    <div class="icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><polyline points="3 5 3 12 10 12"/></svg>
-                    </div>
-                    <div>
-                        <h3>Grammar Fixer</h3>
-                        <p>Catches spelling errors, awkward phrasing &amp; punctuation.</p>
-                    </div>
-                </div>
-                <div class="meta">
-                    <span class="chip">Pro quality</span><span class="chip">Fast</span>
-                </div>
-            </div>
-            <div class="ai-card" data-animate>
-                <div class="top">
-                    <div class="icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                    </div>
-                    <div>
-                        <h3>ATS Analyzer</h3>
-                        <p>Transparent scoring against any job description.</p>
-                    </div>
-                </div>
-                <div class="meta">
-                    <span class="chip">Score 0-100</span><span class="chip">Actionable</span>
-                </div>
-            </div>
-            <div class="ai-card" data-animate>
-                <div class="top">
-                    <div class="icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20"/><path d="M12 2a15 15 0 0 0 0 20"/></svg>
-                    </div>
-                    <div>
-                        <h3>Bangla ↔ English</h3>
-                        <p>Translate your entire resume while preserving meaning.</p>
-                    </div>
-                </div>
-                <div class="meta">
-                    <span class="chip">Aligned</span><span class="chip">Native feel</span>
-                </div>
-            </div>
+        </div>
+
+        <!-- Show More AI Tools বাটন -->
+        <div class="text-center mt-8">
+            <button class="btn btn-secondary toggle-btn" onclick="toggleSection('hiddenAI', this)">Show More AI Tools ↓</button>
         </div>
     </div>
 </section>
@@ -553,7 +573,7 @@
 </section>
 
 <!-- ============================================
-     TESTIMONIALS
+     TESTIMONIALS (With Show More)
      ============================================ -->
 <section class="section section-sm" style="background: var(--bg-soft);">
     <div class="container">
@@ -563,6 +583,7 @@
             <p class="lead">Sample testimonials shown while CVNova collects verified post-launch reviews.</p>
         </div>
         <div class="testimonials">
+            <!-- প্রথম ২টি রিভিউ দেখাবে -->
             <div class="t-card" data-animate>
                 <span class="qt">“</span>
                 <p>I rebuilt my CV in under 30 minutes. The AI Summary tool alone is worth it — got 3 callbacks the following week.</p>
@@ -585,17 +606,26 @@
                     </div>
                 </div>
             </div>
-            <div class="t-card" data-animate>
-                <span class="qt">“</span>
-                <p>Switched from a paid competitor. CVNova's free templates look cleaner, and AI saves me an hour per resume.</p>
-                <div class="t-meta">
-                    <div class="av">NF</div>
-                    <div>
-                        <div class="nm">Nadia F. <span class="demo-tag">Demo</span></div>
-                        <div class="tt">HR Coordinator · Remote</div>
+
+            <!-- বাকি ১টি রিভিউ "Show More" এ দেখাবে -->
+            <div class="hidden-content" id="hiddenTestimonials" style="display: contents;">
+                <div class="t-card" data-animate>
+                    <span class="qt">“</span>
+                    <p>Switched from a paid competitor. CVNova's free templates look cleaner, and AI saves me an hour per resume.</p>
+                    <div class="t-meta">
+                        <div class="av">NF</div>
+                        <div>
+                            <div class="nm">Nadia F. <span class="demo-tag">Demo</span></div>
+                            <div class="tt">HR Coordinator · Remote</div>
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+        
+        <!-- Show More Testimonials বাটন -->
+        <div class="text-center mt-8">
+            <button class="btn btn-secondary toggle-btn" onclick="toggleSection('hiddenTestimonials', this)">Show More Reviews ↓</button>
         </div>
     </div>
 </section>

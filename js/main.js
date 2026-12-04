@@ -15,7 +15,6 @@
     }
 
     // -------- Inject shared navbar & footer --------
-    // 🚀 ফিক্স: এখান থেকে সব স্ল্যাশ (/) রিমুভ করা হয়েছে
     const NAV_LINKS = [
         { href: 'index.html', label: 'Home' },
         { href: 'features.html', label: 'Features' },
@@ -29,7 +28,6 @@
         const nav = document.createElement('header');
         nav.className = 'nav';
         
-        // 🚀 ফিক্স: active ক্লাস চেক করার লজিক আপডেট করা হয়েছে
         const links = NAV_LINKS.map(l => {
             const isHome = l.href === 'index.html';
             const active = activePath === l.href || (isHome && (activePath === '/' || activePath === '' || activePath === 'index.html'));
@@ -61,7 +59,6 @@
         `;
         document.body.insertBefore(nav, document.body.firstChild);
 
-        // drawer
         const drawer = document.createElement('div');
         drawer.className = 'drawer';
         drawer.id = 'drawer';
@@ -274,12 +271,25 @@
         });
     }
 
+    // -------- Show More/Less Toggle Function --------
+    window.toggleSection = function(targetId, btn) {
+        const content = document.getElementById(targetId);
+        if (!content) return;
+        
+        if (content.style.display === 'none') {
+            content.style.display = 'contents';
+            btn.innerHTML = 'Show Less ↑';
+        } else {
+            content.style.display = 'none';
+            btn.innerHTML = 'Show More ↓';
+        }
+    };
+
     // -------- Public init --------
     window.CVNova = {
         init(activePath) {
-            // 🚀 ফিক্স: লোকালহোস্ট এবং গিটহাবের জন্য পাথ ক্লিন করা
             let cleanPath = activePath || window.location.pathname;
-            cleanPath = cleanPath.replace(/^\/|\/$/g, ''); // শুরু এবং শেষের স্ল্যাশ রিমুভ করে
+            cleanPath = cleanPath.replace(/^\/|\/$/g, '');
             if (cleanPath === '' || cleanPath === 'super-cv-builder') cleanPath = 'index.html';
 
             buildNav(cleanPath);
@@ -290,9 +300,8 @@
             bindContactForm();
             bindTemplateTabs();
             bindNewsletter();
-            // Trigger fade-in
+            
             requestAnimationFrame(() => document.body.classList.add('loaded'));
-            // Boot polish layer if present
             if (window.CVNovaPolish && typeof window.CVNovaPolish.init === 'function') {
                 window.CVNovaPolish.init();
             }

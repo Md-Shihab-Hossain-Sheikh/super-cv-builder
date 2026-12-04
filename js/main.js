@@ -14,7 +14,7 @@
         root.setAttribute('data-theme', 'dark');
     }
 
-    // -------- Inject shared navbar & footer --------
+    // -------- Nav links --------
     const NAV_LINKS = [
         { href: 'index.html', label: 'Home' },
         { href: 'features.html', label: 'Features' },
@@ -24,10 +24,11 @@
         { href: 'contact.html', label: 'Contact' }
     ];
 
+    // -------- Build navbar + drawer --------
     function buildNav(activePath) {
         const nav = document.createElement('header');
         nav.className = 'nav';
-        
+
         const links = NAV_LINKS.map(l => {
             const isHome = l.href === 'index.html';
             const active = activePath === l.href || (isHome && (activePath === '/' || activePath === '' || activePath === 'index.html'));
@@ -49,8 +50,8 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic-moon" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                     </button>
-                    <a href="login.html" class="btn btn-ghost">Sign in</a>
-                    <a href="register.html" class="btn btn-primary">Get Started</a>
+                    <a href="login.html" class="btn btn-ghost btn-sm">Sign in</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
                     <button class="nav-toggle" id="navToggle" aria-label="Open menu">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                     </button>
@@ -65,10 +66,15 @@
         drawer.innerHTML = `
             <div class="drawer-backdrop" data-close></div>
             <div class="drawer-panel">
-                <button class="theme-toggle" id="themeToggleDrawer" aria-label="Toggle theme" style="margin-left:auto; display:block">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic-moon" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </button>
+                <div class="drawer-header">
+                    <a href="index.html" class="brand" style="text-decoration:none">
+                        <span class="brand-mark">CV</span><span>CVNova</span>
+                    </a>
+                    <button class="theme-toggle" id="themeToggleDrawer" aria-label="Toggle theme">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ic-moon" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
                 <ul class="drawer-links">
                     ${NAV_LINKS.map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}
                     <li><a href="faq.html">FAQ</a></li>
@@ -83,6 +89,7 @@
         document.body.appendChild(drawer);
     }
 
+    // -------- Build footer --------
     function buildFooter() {
         const footer = document.createElement('footer');
         footer.className = 'footer';
@@ -97,7 +104,7 @@
                         <p>The premium AI-powered CV builder for job-seekers who want professional, ATS-friendly resumes in minutes — not hours.</p>
                         <div class="socials" style="margin-top: 16px;">
                             <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.18a8.16 8.16 0 0 0 4.77 1.52V6.34a4.78 4.78 0 0 1-1.84-.65z"/></svg></a>
-                            <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.42v1.56h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.31 2.39 4.31 5.5v6.24zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+                            <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.42v1.56h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.31 2.39 4.31 5.5v6.24zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
                             <a href="#" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49l-.01-1.72c-2.78.62-3.37-1.36-3.37-1.36-.46-1.18-1.12-1.5-1.12-1.5-.91-.64.07-.62.07-.62 1.01.07 1.54 1.06 1.54 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.74-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05.8-.23 1.65-.34 2.5-.34s1.7.12 2.5.34c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.71 1.03 1.62 1.03 2.74 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.59.69.49C19.13 20.62 22 16.78 22 12.25 22 6.58 17.52 2 12 2z"/></svg></a>
                             <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.13-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.37.55A3.02 3.02 0 0 0 .5 6.2 31.7 31.7 0 0 0 0 12a31.7 31.7 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.13 2.15C4.5 20.5 12 20.5 12 20.5s7.5 0 9.37-.55a3.02 3.02 0 0 0 2.13-2.14A31.7 31.7 0 0 0 24 12a31.7 31.7 0 0 0-.5-5.8zM9.6 15.6V8.4l6.27 3.6L9.6 15.6z"/></svg></a>
                         </div>
@@ -154,7 +161,7 @@
         if (y) y.textContent = new Date().getFullYear();
     }
 
-    // -------- Theme handling --------
+    // -------- Theme icons --------
     function applyThemeIcons() {
         const isDark = root.getAttribute('data-theme') === 'dark';
         document.querySelectorAll('.ic-sun').forEach(s => s.style.display = isDark ? 'none' : '');
@@ -163,8 +170,7 @@
     applyThemeIcons();
 
     function bindThemeToggle() {
-        const toggles = document.querySelectorAll('#themeToggle, #themeToggleDrawer');
-        toggles.forEach(btn => {
+        document.querySelectorAll('#themeToggle, #themeToggleDrawer').forEach(btn => {
             btn.addEventListener('click', () => {
                 const cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
                 root.setAttribute('data-theme', cur);
@@ -181,29 +187,36 @@
         if (!toggle || !drawer) return;
         toggle.addEventListener('click', () => drawer.classList.add('open'));
         drawer.addEventListener('click', (e) => {
-            if (e.target.dataset.close !== undefined || e.target.closest('[data-close]')) {
-                drawer.classList.remove('open');
-            }
+            if (e.target.closest('[data-close]')) drawer.classList.remove('open');
         });
         drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
     }
 
-    // -------- Animation on scroll --------
+    // -------- Scroll animations (uses .reveal + .in-view from styles.css) --------
     function bindAnimate() {
         const els = document.querySelectorAll('[data-animate]');
-        if (!els.length || !('IntersectionObserver' in window)) {
-            els.forEach(e => e.classList.add('visible'));
+        if (!els.length) return;
+
+        els.forEach(el => el.classList.add('reveal'));
+
+        if (!('IntersectionObserver' in window)) {
+            els.forEach(e => e.classList.add('in-view'));
             return;
         }
+
         const obs = new IntersectionObserver(entries => {
             entries.forEach(en => {
                 if (en.isIntersecting) {
-                    en.target.classList.add('visible');
+                    en.target.classList.add('in-view');
                     obs.unobserve(en.target);
                 }
             });
-        }, { threshold: 0.12 });
-        els.forEach(e => obs.observe(e));
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        els.forEach((e, i) => {
+            e.style.transitionDelay = ((i % 6) * 60) + 'ms';
+            obs.observe(e);
+        });
     }
 
     // -------- Contact form (demo) --------
@@ -213,8 +226,8 @@
         form.addEventListener('submit', (e) => {
             e.preventDefault();
             const btn = form.querySelector('button[type="button"], .btn-primary');
-            const original = btn.textContent;
-            btn.textContent = ' Sending…';
+            if (!btn) return;
+            btn.textContent = 'Sending…';
             btn.disabled = true;
             setTimeout(() => {
                 form.innerHTML = `
@@ -242,17 +255,13 @@
                 const cat = tab.dataset.cat;
                 grid.querySelectorAll('.template-card').forEach(c => {
                     const cats = (c.dataset.cat || '').split(' ');
-                    if (cat === 'all' || cats.includes(cat)) {
-                        c.style.display = '';
-                    } else {
-                        c.style.display = 'none';
-                    }
+                    c.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
                 });
             });
         });
     }
 
-    // -------- Newsletter demo --------
+    // -------- Newsletter --------
     function bindNewsletter() {
         document.querySelectorAll('[data-newsletter]').forEach(form => {
             form.addEventListener('submit', (e) => {
@@ -271,11 +280,10 @@
         });
     }
 
-    // -------- Show More/Less Toggle Function --------
+    // -------- Show More / Less --------
     window.toggleSection = function(targetId, btn) {
         const content = document.getElementById(targetId);
         if (!content) return;
-        
         if (content.style.display === 'none') {
             content.style.display = 'contents';
             btn.innerHTML = 'Show Less ↑';
@@ -300,7 +308,7 @@
             bindContactForm();
             bindTemplateTabs();
             bindNewsletter();
-            
+
             requestAnimationFrame(() => document.body.classList.add('loaded'));
             if (window.CVNovaPolish && typeof window.CVNovaPolish.init === 'function') {
                 window.CVNovaPolish.init();
